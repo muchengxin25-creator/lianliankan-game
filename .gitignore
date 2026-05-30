@@ -1,0 +1,64 @@
+# 依赖
+node_modules/
+package-lock.json
+yarn.lock
+
+# 构建输出
+dist/
+build/
+out/
+release/
+
+# Electron
+.electron/
+electron-builder.env
+
+# 日志
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 操作系统
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*.iml
+.project
+.classpath
+.settings/
+
+# 临时文件
+*.tmp
+*.temp
+.cache/
+
+# 测试
+coverage/
+.nyc_output/
+
+# Unity（已删除，但保留忽略规则以防误提交）
+Unity_LinkGame/
+*.csproj
+*.unityproj
+*.sln
+Assets/
+Library/
+ProjectSettings/
+Temp/
+obj/
+Logs/
+
+# 其他
+.env
+.env.local
+.env.*.local
+*.bak
+*.backup

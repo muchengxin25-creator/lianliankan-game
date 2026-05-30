@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>连连看游戏</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 背景粒子效果 -->
+    <div class="particles" id="particles"></div>
+
+    <div class="game-container">
+        <!-- 开始界面 -->
+        <div id="start-screen" class="screen">
+            <!-- Logo区域 -->
+            <div class="logo-container">
+                <div class="logo">
+                    <span class="logo-icon">🎮</span>
+                    <h1 class="logo-text">连连看</h1>
+                </div>
+                <p class="logo-subtitle">Match & Connect</p>
+            </div>
+
+            <!-- 游戏模式选择 -->
+            <div class="mode-select">
+                <h3 class="section-title">
+                    <span class="icon">🎯</span>
+                    选择模式
+                </h3>
+                <div class="mode-cards">
+                    <button id="classic-mode" class="mode-card active">
+                        <div class="mode-icon">🏆</div>
+                        <div class="mode-info">
+                            <div class="mode-name">经典模式</div>
+                            <div class="mode-desc">消除所有图案获胜</div>
+                        </div>
+                    </button>
+                    <button id="challenge-mode" class="mode-card">
+                        <div class="mode-icon">⏱️</div>
+                        <div class="mode-info">
+                            <div class="mode-name">挑战模式</div>
+                            <div class="mode-desc">限时挑战，争分夺秒</div>
+                        </div>
+                    </button>
+                    <button id="casual-mode" class="mode-card">
+                        <div class="mode-icon">🌸</div>
+                        <div class="mode-info">
+                            <div class="mode-name">休闲模式</div>
+                            <div class="mode-desc">无时间限制，轻松愉快</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 难度选择 -->
+            <div class="difficulty-select">
+                <h3 class="section-title">
+                    <span class="icon">⚙️</span>
+                    选择难度
+                </h3>
+                <div class="difficulty-buttons">
+                    <button id="easy" class="difficulty-btn">
+                        <span class="diff-icon">😊</span>
+                        <span class="diff-text">简单</span>
+                        <span class="diff-size">8×8</span>
+                    </button>
+                    <button id="medium" class="difficulty-btn active">
+                        <span class="diff-icon">🤔</span>
+                        <span class="diff-text">中等</span>
+                        <span class="diff-size">10×10</span>
+                    </button>
+                    <button id="hard" class="difficulty-btn">
+                        <span class="diff-icon">😈</span>
+                        <span class="diff-text">困难</span>
+                        <span class="diff-size">12×12</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 开始按钮 -->
+            <button id="start-btn" class="start-button">
+                <span class="btn-icon">▶</span>
+                <span class="btn-text">开始游戏</span>
+            </button>
+
+            <!-- 底部信息 -->
+            <div class="start-footer">
+                <div class="shortcut-info">
+                    <span class="shortcut-key">H</span> 提示
+                    <span class="shortcut-key">S</span> 洗牌
+                    <span class="shortcut-key">ESC</span> 暂停
+                </div>
+            </div>
+        </div>
+
+        <!-- 游戏界面 -->
+        <div id="game-screen" class="screen hidden">
+            <!-- 游戏顶部信息栏 -->
+            <div class="game-header">
+                <div class="header-left">
+                    <div class="stat-box score-box">
+                        <span class="stat-icon">⭐</span>
+                        <div class="stat-info">
+                            <span class="stat-label">分数</span>
+                            <span class="stat-value" id="score">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-box time-box">
+                        <span class="stat-icon">⏱️</span>
+                        <div class="stat-info">
+                            <span class="stat-label">时间</span>
+                            <span class="stat-value" id="time">00:00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="combo-display" id="combo-display">
+                        <span class="combo-icon">🔥</span>
+                        <span class="combo-text">连击</span>
+                        <span class="combo-count" id="combo-count">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 进度条 -->
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+                <div class="progress-text" id="progress-text">剩余: 0</div>
+            </div>
+
+            <!-- 游戏棋盘 -->
+            <div class="game-board-wrapper">
+                <div class="game-board" id="game-board"></div>
+            </div>
+
+            <!-- 道具栏 -->
+            <div class="toolbar">
+                <div class="tool-item">
+                    <button id="hint-btn" class="tool-btn" title="提示 (H)">
+                        <span class="tool-icon">💡</span>
+                        <span class="tool-label">提示</span>
+                        <span class="tool-count" id="hint-count">3</span>
+                    </button>
+                </div>
+                <div class="tool-item">
+                    <button id="shuffle-btn" class="tool-btn" title="洗牌 (S)">
+                        <span class="tool-icon">🔀</span>
+                        <span class="tool-label">洗牌</span>
+                        <span class="tool-count" id="shuffle-count">3</span>
+                    </button>
+                </div>
+                <div class="tool-item">
+                    <button id="bomb-btn" class="tool-btn" title="炸弹">
+                        <span class="tool-icon">💣</span>
+                        <span class="tool-label">炸弹</span>
+                        <span class="tool-count" id="bomb-count">1</span>
+                    </button>
+                </div>
+                <div class="tool-item">
+                    <button id="freeze-btn" class="tool-btn" title="冻结时间">
+                        <span class="tool-icon">❄️</span>
+                        <span class="tool-label">冻结</span>
+                        <span class="tool-count" id="freeze-count">1</span>
+                    </button>
+                </div>
+                <div class="tool-separator"></div>
+                <div class="tool-item">
+                    <button id="pause-btn" class="tool-btn" title="暂停 (ESC)">
+                        <span class="tool-icon">⏸️</span>
+                        <span class="tool-label">暂停</span>
+                    </button>
+                </div>
+                <div class="tool-item">
+                    <button id="restart-btn" class="tool-btn" title="重新开始 (R)">
+                        <span class="tool-icon">🔄</span>
+                        <span class="tool-label">重开</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 暂停界面 -->
+        <div id="pause-screen" class="screen hidden overlay">
+            <div class="pause-panel">
+                <div class="pause-header">
+                    <span class="pause-icon">⏸️</span>
+                    <h2>游戏暂停</h2>
+                </div>
+
+                <!-- 当前状态 -->
+                <div class="pause-stats">
+                    <div class="pause-stat">
+                        <span class="pause-stat-icon">⭐</span>
+                        <span class="pause-stat-value" id="pause-score">0</span>
+                        <span class="pause-stat-label">当前分数</span>
+                    </div>
+                    <div class="pause-stat">
+                        <span class="pause-stat-icon">⏱️</span>
+                        <span class="pause-stat-value" id="pause-time">00:00</span>
+                        <span class="pause-stat-label">已用时间</span>
+                    </div>
+                </div>
+
+                <!-- 设置选项 -->
+                <div class="pause-settings">
+                    <div class="setting-item">
+                        <span class="setting-label">🔊 音效</span>
+                        <label class="switch">
+                            <input type="checkbox" id="sound-toggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <span class="setting-label">🎵 音乐</span>
+                        <label class="switch">
+                            <input type="checkbox" id="music-toggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <span class="setting-label">🔊 音量</span>
+                        <input type="range" id="volume-slider" min="0" max="100" value="80" class="volume-slider">
+                    </div>
+                </div>
+
+                <!-- 操作按钮 -->
+                <div class="pause-actions">
+                    <button id="resume-btn" class="action-btn primary">
+                        <span class="btn-icon">▶</span>
+                        继续游戏
+                    </button>
+                    <button id="restart-pause-btn" class="action-btn secondary">
+                        <span class="btn-icon">🔄</span>
+                        重新开始
+                    </button>
+                    <button id="quit-btn" class="action-btn danger">
+                        <span class="btn-icon">🚪</span>
+                        退出游戏
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 结算界面 -->
+        <div id="end-screen" class="screen hidden">
+            <div class="result-panel">
+                <!-- 结果标题 -->
+                <div class="result-header">
+                    <div class="result-icon" id="result-icon">🎉</div>
+                    <h2 id="result-title">游戏胜利</h2>
+                    <p class="result-subtitle" id="result-subtitle">恭喜你完成了挑战！</p>
+                </div>
+
+                <!-- 星级评价 -->
+                <div class="star-rating" id="star-rating">
+                    <span class="star active">⭐</span>
+                    <span class="star active">⭐</span>
+                    <span class="star">⭐</span>
+                </div>
+
+                <!-- 统计数据 -->
+                <div class="result-stats">
+                    <div class="result-stat">
+                        <div class="stat-icon-wrapper">
+                            <span class="stat-icon">⭐</span>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-value" id="final-score">0</span>
+                            <span class="stat-label">最终分数</span>
+                        </div>
+                    </div>
+                    <div class="result-stat">
+                        <div class="stat-icon-wrapper">
+                            <span class="stat-icon">⏱️</span>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-value" id="final-time">00:00</span>
+                            <span class="stat-label">用时</span>
+                        </div>
+                    </div>
+                    <div class="result-stat">
+                        <div class="stat-icon-wrapper">
+                            <span class="stat-icon">🔥</span>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-value" id="final-combo">0</span>
+                            <span class="stat-label">最高连击</span>
+                        </div>
+                    </div>
+                    <div class="result-stat">
+                        <div class="stat-icon-wrapper">
+                            <span class="stat-icon">🎯</span>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-value" id="final-matches">0</span>
+                            <span class="stat-label">消除对数</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 成就展示 -->
+                <div class="achievements" id="achievements">
+                    <h4>🏆 获得成就</h4>
+                    <div class="achievement-list">
+                        <div class="achievement unlocked">
+                            <span class="achievement-icon">⚡</span>
+                            <span class="achievement-name">闪电侠</span>
+                        </div>
+                        <div class="achievement unlocked">
+                            <span class="achievement-icon">🎯</span>
+                            <span class="achievement-name">精准射手</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 操作按钮 -->
+                <div class="result-actions">
+                    <button id="play-again-btn" class="action-btn primary large">
+                        <span class="btn-icon">🔄</span>
+                        再玩一次
+                    </button>
+                    <button id="back-to-menu-btn" class="action-btn secondary large">
+                        <span class="btn-icon">🏠</span>
+                        返回菜单
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 加载界面 -->
+        <div id="loading-screen" class="screen hidden">
+            <div class="loading-content">
+                <div class="loading-spinner"></div>
+                <p class="loading-text">加载中...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 消息提示容器 -->
+    <div id="message-container" class="message-container"></div>
+
+    <script src="js/game.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/ui.js"></script>
+</body>
+</html>
